@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+venv/
+.venv/
+
+# Runtime-generated content (do not ship)
+uploads/
+exports/
+projects/
+*.log
+
+# Local test artifacts
+_launch_test.log
+
+# WorkBuddy project data (must never be committed)
+.workbuddy/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
