@@ -100,12 +100,14 @@ def pattern_to_xlsx(data, out_path, cell_w=3.2, row_h=18, code_font_size=8):
     # ---- Sheet 2: 色卡图例 ----
     ws2 = wb.create_sheet("色卡图例")
     ws2.append(["色号", "名称", "RGB", "数量", "占比%"])
+    ws2.row_dimensions[1].height = 16
     for l in legend:
         rgb = tuple(int(v) for v in l["rgb"])
         ratio = l.get("ratio", l.get("ratioOfGrid", l.get("ratioOfBeads", "")))
         ws2.append([l.get("code", ""), l.get("name", ""), _hexrgb(rgb),
                     l.get("count", ""), ratio])
         r = ws2.max_row
+        ws2.row_dimensions[r].height = 16
         ws2.cell(row=r, column=1).fill = PatternFill(fill_type="solid", fgColor=_hexrgb(rgb))
         ws2.cell(row=r, column=1).font = Font(color=_text_color_for(rgb), bold=True)
     ws2.column_dimensions["A"].width = 10

@@ -12,7 +12,7 @@ import io
 import json
 import math
 
-from flask import Flask, request, jsonify, send_from_directory, render_template
+from flask import Flask, request, jsonify, send_from_directory, render_template, send_file
 from PIL import Image
 import numpy as np
 
@@ -434,6 +434,28 @@ def api_preview(filename):
 @app.route("/static/<path:path>")
 def static_files(path):
     return send_from_directory(os.path.join(BASE_DIR, "static"), path)
+
+
+# ---- 2.0：XLSX 彩色网格导出（服务端，依赖 openpyxl）----
+import perler_xlsx_export
+import tempfile
+
+@app.route("/api/export_xlsx", methods=["POST"])
+def api_export_xlsx():
+    """接收前端 editorState（grid + legend），返回 1:1 彩色网格 XLSX。"""
+    try:
+        data = request.get_json(silent=True) or {}
+        if not data.get("grid") or not data.get("legend"):
+            return jsonify({"error": "缺少 grid 或 legend 数据"}), 400
+
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False, dir=EXPORT_DIR) as f:
+            tmp = f.name
+        perler_xlsx_export.pattern_to_xlsx(data, tmp)
+        return send_file(tmp, as_attachment=True,
+                         download_name=f"perler_{data['grid']['width']}x{data['grid']['height']}.xlsx",
+                         mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    except Exception as e:
+        return jsonify({"error": "导出 XLSX 失败：%s" % str(e)}), 500
 
 
 if __name__ == "__main__":

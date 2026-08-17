@@ -122,6 +122,7 @@ function bindEvents() {
   $("expCsvBtn").addEventListener("click", exportCSV);
   $("expJsonBtn").addEventListener("click", exportJSON);
   $("expPdfBtn").addEventListener("click", exportPDF);
+  $("expXlsxBtn").addEventListener("click", exportXLSX);
 
   // ---- Stage 9：工程保存 / 打开 ----
   $("saveProjBtn").addEventListener("click", saveProject);
@@ -980,6 +981,24 @@ function exportPDF() {
   const bytes = Uint8Array.from(pdf, (c) => c.charCodeAt(0) & 0xff);
   downloadBlob(new Blob([bytes], { type: "application/pdf" }), exportFileName("pdf"));
   setStatus("已导出 PDF");
+}
+function exportXLSX() {
+  if (!editorState) return;
+  const payload = {
+    grid: { width: editorState.width, height: editorState.height, cells: editorState.cells },
+    legend: editorState.legend,
+  };
+  fetch("/api/export_xlsx", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+  .then((r) => {
+    if (!r.ok) return r.json().then((d) => { throw new Error(d.error || "导出失败"); });
+    return r.blob();
+  })
+  .then((blob) => { downloadBlob(blob, exportFileName("xlsx")); setStatus("已导出 XLSX（彩色网格）"); })
+  .catch((err) => { showWarn("导出 XLSX 失败：" + err.message); setStatus("导出 XLSX 失败"); });
 }
 
 // ---- Stage 9：工程保存 / 打开 ----

@@ -1,3 +1,4 @@
 # 拼豆图纸 2.0 — 彩色网格 XLSX 导出（独立功能模块 perler_xlsx_export.py）
-# 与工具主依赖分离，单独安装即可，不修改原有 requirements.txt。
+# 该能力已接入 Web 工具（/api/export_xlsx），openpyxl 现为项目主依赖，
+# 已并入 requirements.txt，此处仅作记录，无需单独安装。
 openpyxl>=3.1
