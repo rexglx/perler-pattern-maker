@@ -11,7 +11,21 @@ const fs = require("fs");
 const path = require("path");
 const Engine = require("./static/js/engine.js");
 
-const COLORS = JSON.parse(fs.readFileSync(path.join(__dirname, "data/bead_colors.json"), "utf-8"));
+// 兼容新旧两种色卡格式：旧版为扁平数组；V2.0 起为 {version, brands:{brand:{series:{name:[colors]}}}}。
+// 这里统一打成扁平数组，供 Engine.buildCodeMap 使用（不影响 Stage 6 内核测试本身）。
+function flattenPalette(obj) {
+  if (Array.isArray(obj)) return obj;
+  if (!obj || !obj.brands) return [];
+  const out = [];
+  for (const brand of Object.keys(obj.brands)) {
+    const series = (obj.brands[brand] && obj.brands[brand].series) || {};
+    for (const s of Object.keys(series)) {
+      for (const c of (series[s] || [])) out.push(c);
+    }
+  }
+  return out;
+}
+const COLORS = flattenPalette(JSON.parse(fs.readFileSync(path.join(__dirname, "data/bead_colors.json"), "utf-8")));
 const CODEMAP = Engine.buildCodeMap(COLORS);
 const SYMBOLS = ["●", "■", "▲", "◆", "★"];
 

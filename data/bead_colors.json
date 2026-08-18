@@ -1,50 +1,74 @@
-[
-  {"brand": "Custom", "code": "A01", "name": "白色", "rgb": [245, 245, 240]},
-  {"brand": "Custom", "code": "A02", "name": "乳白", "rgb": [235, 232, 220]},
-  {"brand": "Custom", "code": "A03", "name": "米色", "rgb": [225, 210, 180]},
-  {"brand": "Custom", "code": "A04", "name": "浅灰", "rgb": [210, 210, 210]},
-  {"brand": "Custom", "code": "A05", "name": "灰色", "rgb": [150, 150, 150]},
-  {"brand": "Custom", "code": "A06", "name": "深灰", "rgb": [95, 95, 95]},
-  {"brand": "Custom", "code": "A07", "name": "炭黑", "rgb": [40, 40, 40]},
-  {"brand": "Custom", "code": "A08", "name": "黑色", "rgb": [20, 20, 20]},
-  {"brand": "Custom", "code": "A09", "name": "浅肤色", "rgb": [245, 215, 180]},
-  {"brand": "Custom", "code": "A10", "name": "肤色", "rgb": [230, 190, 150]},
-  {"brand": "Custom", "code": "A11", "name": "深肤色", "rgb": [180, 135, 100]},
-  {"brand": "Custom", "code": "A12", "name": "棕色", "rgb": [140, 90, 55]},
-  {"brand": "Custom", "code": "A13", "name": "深棕", "rgb": [95, 60, 35]},
-  {"brand": "Custom", "code": "A14", "name": "巧克力", "rgb": [75, 45, 25]},
-  {"brand": "Custom", "code": "A15", "name": "红色", "rgb": [200, 30, 30]},
-  {"brand": "Custom", "code": "A16", "name": "深红", "rgb": [140, 15, 15]},
-  {"brand": "Custom", "code": "A17", "name": "酒红", "rgb": [120, 20, 40]},
-  {"brand": "Custom", "code": "A18", "name": "橙色", "rgb": [240, 130, 30]},
-  {"brand": "Custom", "code": "A19", "name": "浅橙", "rgb": [250, 180, 90]},
-  {"brand": "Custom", "code": "A20", "name": "黄色", "rgb": [245, 215, 40]},
-  {"brand": "Custom", "code": "A21", "name": "浅黄", "rgb": [250, 240, 150]},
-  {"brand": "Custom", "code": "A22", "name": "金色", "rgb": [215, 170, 40]},
-  {"brand": "Custom", "code": "A23", "name": "卡其", "rgb": [190, 170, 110]},
-  {"brand": "Custom", "code": "A24", "name": "橄榄", "rgb": [120, 130, 40]},
-  {"brand": "Custom", "code": "A25", "name": "黄绿", "rgb": [180, 210, 60]},
-  {"brand": "Custom", "code": "A26", "name": "绿色", "rgb": [60, 160, 70]},
-  {"brand": "Custom", "code": "A27", "name": "深绿", "rgb": [30, 110, 50]},
-  {"brand": "Custom", "code": "A28", "name": "墨绿", "rgb": [20, 75, 45]},
-  {"brand": "Custom", "code": "A29", "name": "青色", "rgb": [40, 180, 180]},
-  {"brand": "Custom", "code": "A30", "name": "蓝绿", "rgb": [30, 150, 160]},
-  {"brand": "Custom", "code": "A31", "name": "天蓝", "rgb": [120, 190, 235]},
-  {"brand": "Custom", "code": "A32", "name": "蓝色", "rgb": [40, 110, 210]},
-  {"brand": "Custom", "code": "A33", "name": "深蓝", "rgb": [25, 60, 150]},
-  {"brand": "Custom", "code": "A34", "name": "藏青", "rgb": [20, 35, 90]},
-  {"brand": "Custom", "code": "A35", "name": "紫色", "rgb": [130, 60, 190]},
-  {"brand": "Custom", "code": "A36", "name": "浅紫", "rgb": [190, 150, 230]},
-  {"brand": "Custom", "code": "A37", "name": "粉紫", "rgb": [210, 130, 200]},
-  {"brand": "Custom", "code": "A38", "name": "粉色", "rgb": [245, 150, 190]},
-  {"brand": "Custom", "code": "A39", "name": "深粉", "rgb": [220, 90, 150]},
-  {"brand": "Custom", "code": "A40", "name": "洋红", "rgb": [200, 40, 140]},
-  {"brand": "Custom", "code": "A41", "name": "玫红", "rgb": [240, 80, 120]},
-  {"brand": "Custom", "code": "A42", "name": "珊瑚", "rgb": [245, 120, 100]},
-  {"brand": "Custom", "code": "A43", "name": "鲑鱼", "rgb": [250, 150, 130]},
-  {"brand": "Custom", "code": "A44", "name": "桃色", "rgb": [255, 180, 160]},
-  {"brand": "Custom", "code": "A45", "name": "薄荷", "rgb": [170, 230, 200]},
-  {"brand": "Custom", "code": "A46", "name": "青柠", "rgb": [220, 240, 120]},
-  {"brand": "Custom", "code": "A47", "name": "银色", "rgb": [200, 200, 205]},
-  {"brand": "Custom", "code": "A48", "name": "茶色", "rgb": [165, 125, 80]}
-]
+{
+  "version": 2,
+  "brands": {
+    "Custom": {
+      "series": {
+        "Default": [
+          {"brand": "Custom", "series": "Default", "code": "A01", "name": "白色", "rgb": [245, 245, 240], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A02", "name": "乳白", "rgb": [235, 232, 220], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A03", "name": "米色", "rgb": [225, 210, 180], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A04", "name": "浅灰", "rgb": [210, 210, 210], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A05", "name": "灰色", "rgb": [150, 150, 150], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A06", "name": "深灰", "rgb": [95, 95, 95], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A07", "name": "炭黑", "rgb": [40, 40, 40], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A08", "name": "黑色", "rgb": [20, 20, 20], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A09", "name": "浅肤色", "rgb": [245, 215, 180], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A10", "name": "肤色", "rgb": [230, 190, 150], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A11", "name": "深肤色", "rgb": [180, 135, 100], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A12", "name": "棕色", "rgb": [140, 90, 55], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A13", "name": "深棕", "rgb": [95, 60, 35], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A14", "name": "巧克力", "rgb": [75, 45, 25], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A15", "name": "红色", "rgb": [200, 30, 30], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A16", "name": "深红", "rgb": [140, 15, 15], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A17", "name": "酒红", "rgb": [120, 20, 40], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A18", "name": "橙色", "rgb": [240, 130, 30], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A19", "name": "浅橙", "rgb": [250, 180, 90], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A20", "name": "黄色", "rgb": [245, 215, 40], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A21", "name": "浅黄", "rgb": [250, 240, 150], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A22", "name": "金色", "rgb": [215, 170, 40], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A23", "name": "卡其", "rgb": [190, 170, 110], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A24", "name": "橄榄", "rgb": [120, 130, 40], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A25", "name": "黄绿", "rgb": [180, 210, 60], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A26", "name": "绿色", "rgb": [60, 160, 70], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A27", "name": "深绿", "rgb": [30, 110, 50], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A28", "name": "墨绿", "rgb": [20, 75, 45], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A29", "name": "青色", "rgb": [40, 180, 180], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A30", "name": "蓝绿", "rgb": [30, 150, 160], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A31", "name": "天蓝", "rgb": [120, 190, 235], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A32", "name": "蓝色", "rgb": [40, 110, 210], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A33", "name": "深蓝", "rgb": [25, 60, 150], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A34", "name": "藏青", "rgb": [20, 35, 90], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A35", "name": "紫色", "rgb": [130, 60, 190], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A36", "name": "浅紫", "rgb": [190, 150, 230], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A37", "name": "粉紫", "rgb": [210, 130, 200], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A38", "name": "粉色", "rgb": [245, 150, 190], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A39", "name": "深粉", "rgb": [220, 90, 150], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A40", "name": "洋红", "rgb": [200, 40, 140], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A41", "name": "玫红", "rgb": [240, 80, 120], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A42", "name": "珊瑚", "rgb": [245, 120, 100], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A43", "name": "鲑鱼", "rgb": [250, 150, 130], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A44", "name": "桃色", "rgb": [255, 180, 160], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A45", "name": "薄荷", "rgb": [170, 230, 200], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A46", "name": "青柠", "rgb": [220, 240, 120], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A47", "name": "银色", "rgb": [200, 200, 205], "enabled": true},
+          {"brand": "Custom", "series": "Default", "code": "A48", "name": "茶色", "rgb": [165, 125, 80], "enabled": true}
+        ]
+      }
+    },
+    "MARD": {
+      "series": {
+        "5mm": []
+      }
+    },
+    "Artkal": {
+      "series": {
+        "S": []
+      }
+    },
+    "Perler": {
+      "series": {
+        "Standard": []
+      }
+    }
+  }
+}

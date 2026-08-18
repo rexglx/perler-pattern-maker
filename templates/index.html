@@ -3,172 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>拼豆图纸生成器</title>
+  <title>Perler Pattern Maker · 拼豆图纸生成器</title>
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
 <body>
-  <div id="warnBanner" class="warn-banner hidden"></div>
-
   <header class="topbar">
-    <div class="brand">拼豆图纸生成器 <span class="ver">Stage 1–9</span></div>
-    <div class="topbar-actions">
-      <span id="status" class="status">就绪</span>
-    </div>
+    <div class="brand">Perler Pattern Maker <span class="ver">2.0.1</span></div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="workspace">图纸</button>
+      <button class="tab" data-tab="material">材料</button>
+      <button class="tab" data-tab="boards">分板</button>
+      <button class="tab" data-tab="build">制作</button>
+    </nav>
+    <div class="topbar-actions"><span id="status" class="status">就绪</span></div>
   </header>
 
   <div class="layout">
-    <!-- 左侧参数区 -->
+    <!-- 左侧上下文面板（随页签切换） -->
     <aside class="panel left">
-      <section class="group">
-        <h3>1. 上传图片</h3>
-        <div class="drop" id="drop">
-          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/jpg" hidden />
-          <button id="pickBtn" class="btn">选择图片</button>
-          <div class="hint">支持 JPG / JPEG / PNG / WEBP</div>
-        </div>
-        <div id="imgMeta" class="meta hidden">
-          <div class="thumb-wrap"><img id="thumb" alt="原图预览" /></div>
-          <div id="metaText" class="meta-text"></div>
-        </div>
-      </section>
 
-      <section class="group">
-        <h3>2. 拼豆尺寸</h3>
-        <div class="field">
-          <label>模式</label>
-          <select id="sizeMode">
-            <option value="width">指定宽度（按比例算高度）</option>
-            <option value="full">指定完整尺寸</option>
-          </select>
-        </div>
-        <div class="field" id="widthField">
-          <label>宽度（颗）</label>
-          <input type="number" id="width" value="50" min="1" max="400" />
-          <div class="hint" id="heightHint">高度将自动计算</div>
-        </div>
-        <div class="field hidden" id="heightField">
-          <label>高度（颗）</label>
-          <input type="number" id="height" value="50" min="1" max="400" />
-        </div>
-        <div class="field">
-          <label>比例处理</label>
-          <select id="fit">
-            <option value="keep">保持比例（居中留白）</option>
-            <option value="crop">居中裁剪</option>
-            <option value="stretch">拉伸</option>
-          </select>
-        </div>
-      </section>
-
-      <section class="group">
-        <h3>3. 颜色数量</h3>
-        <div class="field">
-          <label>量化色数</label>
-          <select id="colorCount">
-            <option value="8">8 色</option>
-            <option value="16">16 色</option>
-            <option value="24">24 色</option>
-            <option value="32" selected>32 色</option>
-            <option value="48">48 色</option>
-            <option value="64">64 色</option>
-          </select>
-        </div>
-        <div class="hint" id="kHint"></div>
-      </section>
-
-      <section class="group">
-        <h3>4. 拼豆色卡</h3>
-        <div class="field">
-          <label>品牌 / 色卡</label>
-          <select id="brand"></select>
-        </div>
-        <div class="field">
-          <label>匹配模式</label>
-          <select id="matchMode">
-            <option value="lab" selected>LAB 色差（精准）</option>
-            <option value="rgb">RGB 距离（快速）</option>
-          </select>
-        </div>
-      </section>
-
-      <section class="group">
-        <button id="genBtn" class="btn primary" disabled>生成拼豆图纸</button>
-      </section>
-
-      <!-- Stage 6 手工编辑 -->
-      <section class="group editor-group hidden" id="editorGroup">
-        <h3>5. 手工编辑</h3>
-
-        <div class="editor-toolbar">
-          <div class="seg tool-seg">
-            <button class="seg-btn active" data-tool="select" title="选择/单格改色">选择</button>
-            <button class="seg-btn" data-tool="brush" title="画笔：按住拖动连续上色">画笔</button>
-            <button class="seg-btn" data-tool="eraser" title="橡皮：设为空白（不放豆）">橡皮</button>
-            <button class="seg-btn" data-tool="pan" title="平移画布（或按住鼠标中键拖动）">平移</button>
+      <!-- 图纸：上传 → 方案 → 生成 → 编辑 -->
+      <div class="tab-pane" id="pane-workspace">
+        <section class="group">
+          <h3>1 · 上传图片</h3>
+          <div class="drop" id="drop">
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/jpg" hidden />
+            <button id="pickBtn" class="btn">选择图片</button>
+            <div class="hint">支持 JPG / PNG / WEBP，图片只在本地处理</div>
           </div>
-          <div class="hist-btns">
-            <button class="btn sm" id="undoBtn" disabled title="撤销 (Ctrl+Z)">撤销</button>
-            <button class="btn sm" id="redoBtn" disabled title="重做 (Ctrl+Y)">重做</button>
+          <div id="imgMeta" class="meta hidden">
+            <div class="thumb-wrap"><img id="thumb" alt="原图预览" /></div>
+            <div id="metaText" class="meta-text"></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3>2 · 推荐方案</h3>
+          <div class="hint" id="planHint">上传图片后自动推荐三套方案（简单 / 推荐 / 精细）</div>
+          <div id="planCards" class="plan-cards"></div>
+        </section>
+
+        <details class="group advanced" id="advancedGroup">
+          <summary>高级设置（尺寸 / 颜色 / 色卡）</summary>
+
+          <section class="group">
+            <h3>拼豆尺寸</h3>
+            <div class="field">
+              <label>模式</label>
+              <select id="sizeMode">
+                <option value="width">指定宽度（按比例算高度）</option>
+                <option value="full">指定完整尺寸</option>
+              </select>
+            </div>
+            <div class="field" id="widthField">
+              <label>宽度（颗）</label>
+              <input type="number" id="width" value="50" min="1" max="400" />
+              <div class="hint" id="heightHint">高度将自动计算</div>
+            </div>
+            <div class="field hidden" id="heightField">
+              <label>高度（颗）</label>
+              <input type="number" id="height" value="50" min="1" max="400" />
+            </div>
+            <div class="field">
+              <label>比例处理</label>
+              <select id="fit">
+                <option value="keep">保持比例（居中留白）</option>
+                <option value="crop">居中裁剪</option>
+                <option value="stretch">拉伸</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3>颜色数量</h3>
+            <div class="field">
+              <label>量化色数</label>
+              <select id="colorCount">
+                <option value="8">8 色</option>
+                <option value="12">12 色</option>
+                <option value="16">16 色</option>
+                <option value="18">18 色</option>
+                <option value="24">24 色</option>
+                <option value="32" selected>32 色</option>
+                <option value="48">48 色</option>
+                <option value="64">64 色</option>
+              </select>
+            </div>
+            <div class="hint" id="kHint"></div>
+          </section>
+
+          <section class="group">
+            <h3>拼豆色卡</h3>
+            <div class="field">
+              <label>品牌</label>
+              <select id="brand"></select>
+            </div>
+            <div class="field" id="seriesField">
+              <label>系列</label>
+              <select id="series"></select>
+            </div>
+            <div class="field">
+              <label>场景模式</label>
+              <select id="scene">
+                <option value="auto" selected>自动（适中默认）</option>
+                <option value="photo">照片</option>
+                <option value="anime">动漫 / 卡通</option>
+                <option value="pixel">像素画（最近邻缩放）</option>
+              </select>
+              <div class="hint">切换场景会套用默认优化参数，可再手动覆盖</div>
+            </div>
+            <div class="field">
+              <label>匹配模式</label>
+              <select id="matchMode">
+                <option value="ciede2000" selected>CIEDE2000（默认，最准）</option>
+                <option value="lab">CIE76 LAB（原精准）</option>
+                <option value="rgb">RGB 距离（快速）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>小色块清理</label>
+              <select id="cleanupLevel">
+                <option value="0">关闭</option>
+                <option value="1">轻度（仅孤立单格）</option>
+                <option value="2" selected>中度（含 2 格小块）</option>
+                <option value="3">强度（含 3 格小块）</option>
+              </select>
+              <div class="hint">线状边缘（眼睛/轮廓/文字笔画）自动保护</div>
+            </div>
+            <div class="field">
+              <label>最大颜色数量</label>
+              <select id="maxColors">
+                <option value="0" selected>自动（不强制）</option>
+                <option value="12">12</option>
+                <option value="16">16</option>
+                <option value="24">24</option>
+                <option value="32">32</option>
+              </select>
+              <label class="chk" style="margin-top:6px;"><input type="checkbox" id="autoSimplifyChk" checked /> 自动简化相近颜色</label>
+              <div class="hint">针对最终拼豆色号数量，不只是 K-Means 的 K</div>
+            </div>
+            <div class="field">
+              <label>生成模式</label>
+              <select id="genMode">
+                <option value="full" selected>完整色卡</option>
+                <option value="owned">仅我拥有的颜色</option>
+              </select>
+              <div class="hint">「仅我拥有的颜色」= 已在「我的拼豆」记录的颜色集合（库存 0 也算拥有）</div>
+            </div>
+            <div class="palette-admin">
+              <button class="btn sm" id="paletteManageBtn">色卡管理</button>
+              <button class="btn sm" id="invManageBtn">我的拼豆</button>
+              <button class="btn sm" id="importPaletteBtn">导入色卡</button>
+              <button class="btn sm" id="exportPaletteBtn">导出色卡</button>
+              <input type="file" id="paletteImportInput" accept=".json,application/json" hidden />
+            </div>
+            <div class="palette-admin-list hidden" id="paletteManage"></div>
+          </section>
+        </details>
+
+        <section class="group">
+          <button id="genBtn" class="btn primary" disabled>生成拼豆图纸</button>
+        </section>
+
+        <section class="group editor-group hidden" id="editorGroup">
+          <h3>3 · 编辑</h3>
+          <div class="editor-toolbar">
+            <div class="seg tool-seg">
+              <button class="seg-btn active" data-tool="select" title="选择/单格改色">选择</button>
+              <button class="seg-btn" data-tool="brush" title="画笔：按住拖动连续上色">画笔</button>
+              <button class="seg-btn" data-tool="eraser" title="橡皮：设为空白（不放豆）">橡皮</button>
+              <button class="seg-btn" data-tool="pan" title="平移画布（或按住鼠标中键拖动）">平移</button>
+            </div>
+            <div class="hist-btns">
+              <button class="btn sm" id="undoBtn" disabled title="撤销 (Ctrl+Z)">撤销</button>
+              <button class="btn sm" id="redoBtn" disabled title="重做 (Ctrl+Y)">重做</button>
+            </div>
+          </div>
+
+          <div class="editor-row">
+            <button class="btn sm primary" id="startBuildBtn">开始制作</button>
+            <span class="hint">进入制作模式（不修改图纸，只记录完成进度）</span>
+          </div>
+
+          <div class="current-color" id="currentColorBox">
+            <span class="cc-swatch" id="ccSwatch"></span>
+            <span class="cc-text"><b id="ccCode">—</b> <span id="ccName"></span></span>
+          </div>
+
+          <div class="editor-row">
+            <label class="chk"><input type="checkbox" id="highlightChk" /> 高亮同色</label>
+            <div class="seg view-seg" id="viewSeg">
+              <button class="seg-btn active" data-view="opt">优化结果</button>
+              <button class="seg-btn" data-view="raw">原始转换</button>
+            </div>
+          </div>
+
+          <div class="opt-metrics hidden" id="optMetrics"></div>
+
+          <div class="editor-row">
+            <button class="btn sm" id="batchBtn">批量替换色号</button>
+          </div>
+          <div class="batch-area hidden" id="batchArea">
+            <div class="field"><label>原色号</label><select id="batchFrom"></select></div>
+            <div class="field"><label>替换为</label><select id="batchTo"></select></div>
+            <div class="batch-actions">
+              <button class="btn sm primary" id="batchApply">替换</button>
+              <button class="btn sm" id="batchCancel">取消</button>
+            </div>
+            <div class="hint" id="batchHint"></div>
+          </div>
+
+          <div class="sel-info" id="selInfo">未选中格子（选择工具下点击画布）</div>
+
+          <h3 class="palette-title">导出</h3>
+          <div class="export-row">
+            <label>每格像素</label>
+            <select id="expRes">
+              <option value="8">8 px</option>
+              <option value="12">12 px</option>
+              <option value="16" selected>16 px</option>
+              <option value="20">20 px</option>
+              <option value="24">24 px</option>
+            </select>
+          </div>
+          <div class="export-row">
+            <label class="chk"><input type="checkbox" id="expGrid" checked /> 网格线</label>
+            <label class="chk"><input type="checkbox" id="expCodes" checked /> 色号</label>
+            <label class="chk"><input type="checkbox" id="expLegend" checked /> 图例</label>
+          </div>
+          <div class="export-btns">
+            <button class="btn sm" id="expPngBtn">PNG</button>
+            <button class="btn sm" id="expCsvBtn">CSV</button>
+            <button class="btn sm" id="expJsonBtn">JSON</button>
+            <button class="btn sm" id="expPdfBtn">PDF</button>
+            <button class="btn sm" id="expXlsxBtn">XLSX</button>
+          </div>
+
+          <h3 class="palette-title">工程</h3>
+          <div class="export-btns">
+            <button class="btn sm" id="saveProjBtn">保存工程</button>
+            <button class="btn sm" id="openProjBtn">打开工程</button>
+            <input type="file" id="projectInput" accept=".json,application/json" hidden />
+          </div>
+        </section>
+      </div>
+
+      <!-- 材料：库存 + 清单 -->
+      <div class="tab-pane hidden" id="pane-material">
+        <section class="group">
+          <h3>我的拼豆（库存）</h3>
+          <div class="inv-tools">
+            <input type="text" id="invSearch" placeholder="搜索色号 / 名称…" />
+          </div>
+          <div class="palette-admin-list" id="inventoryManage">
+            <div id="invList"></div>
+            <div class="hint">库存：留空=未记录；数字=颗数；「有」=拥有且数量充足；「清空」=回到未记录</div>
+          </div>
+          <div class="palette-admin" style="margin-top:8px;">
+            <button class="btn sm" id="invImportBtn">导入库存</button>
+            <button class="btn sm" id="invExportBtn">导出库存</button>
+            <input type="file" id="invImportInput" accept=".json,application/json" hidden />
+          </div>
+        </section>
+      </div>
+
+      <!-- 分板：板尺寸 + 板块列表 -->
+      <div class="tab-pane hidden" id="pane-boards">
+        <section class="group">
+          <h3>板尺寸</h3>
+          <div class="field">
+            <label>拼豆板规格</label>
+            <select id="boardsSize">
+              <option value="29" selected>29 × 29</option>
+              <option value="30">30 × 30</option>
+              <option value="50">50 × 50</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+          <div class="field hidden" id="boardsCustomField">
+            <div class="board-custom">
+              <input type="number" id="boardsW" value="29" min="1" max="400" />
+              <span>×</span>
+              <input type="number" id="boardsH" value="29" min="1" max="400" />
+            </div>
+          </div>
+          <button class="btn primary" id="applyBoardsBtn">应用分板</button>
+          <div class="hint" id="boardsHint">按板尺寸把整图切成多块拼豆板，边缘板允许不足整板</div>
+        </section>
+        <section class="group">
+          <h3>板块</h3>
+          <div id="boardsList" class="boards-list"></div>
+        </section>
+      </div>
+
+      <!-- 制作 -->
+      <div class="tab-pane hidden" id="pane-build">
+        <section class="group" id="buildPanel">
+          <h3>制作模式</h3>
+          <div class="build-header">
+            <div class="build-board-pos"><b id="buildBoardPos">A1</b><span id="buildBoardTotal"> / 1</span></div>
+            <div class="build-overall">整体 <b id="buildOverallPct">0%</b></div>
+          </div>
+          <div class="field">
+            <label>板尺寸</label>
+            <select id="buildBoardSize">
+              <option value="29" selected>29 × 29</option>
+              <option value="30">30 × 30</option>
+              <option value="50">50 × 50</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+          <div class="field hidden" id="buildCustomField">
+            <div class="board-custom">
+              <input type="number" id="buildBoardW" value="29" min="1" max="400" />
+              <span>×</span>
+              <input type="number" id="buildBoardH" value="29" min="1" max="400" />
+            </div>
+          </div>
+          <div class="editor-row">
+            <button class="btn sm" id="buildPrevBtn" title="上一块" disabled>← 上一块</button>
+            <button class="btn sm" id="buildNextBtn" title="下一块">下一块 →</button>
+          </div>
+          <div class="seg view-seg" id="buildViewSeg">
+            <button class="seg-btn active" data-bv="full">整板</button>
+            <button class="seg-btn" data-bv="color">当前颜色</button>
+            <button class="seg-btn" data-bv="todo">未完成</button>
+          </div>
+          <div id="buildColorList" class="build-colors"></div>
+          <div class="editor-row">
+            <button class="btn sm" id="completeColorBtn">标记当前颜色全部完成</button>
+            <button class="btn sm" id="buildUndoBtn" disabled>撤销</button>
+          </div>
+          <div class="build-done hidden" id="buildBoardDone">
+            <span class="bd-ok">✓ <b id="buildDoneBoard">A1</b> 已完成</span>
+            <button class="btn sm" id="buildNextDoneBtn">下一板 <span id="buildNextName">A2</span></button>
+          </div>
+          <div class="build-stats" id="buildStats"></div>
+          <div class="hint" id="buildHint">点击或拖动格子标记完成</div>
+          <div class="editor-row">
+            <button class="btn sm" id="buildExitBtn">返回编辑</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- 右侧：画布 或 页签内容 -->
+    <main class="panel right" id="mainArea">
+      <div id="canvasPanel">
+        <div class="canvas-toolbar">
+          <div class="seg">
+            <button class="seg-btn active" data-mode="color">纯彩图</button>
+            <button class="seg-btn" data-mode="code">颜色+色号</button>
+            <button class="seg-btn" data-mode="symbol">符号图</button>
+          </div>
+          <div class="view-tools">
+            <button class="vbtn" id="zoomOutBtn" title="缩小">−</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button class="vbtn" id="zoomInBtn" title="放大">＋</button>
+            <button class="vbtn wide" id="fitBtn" title="适应屏幕">适应</button>
+            <button class="vbtn wide" id="resetBtn" title="100% 视图">100%</button>
+          </div>
+          <div class="zoom">
+            <span id="gridInfo" class="grid-info"></span>
           </div>
         </div>
-
-        <div class="current-color" id="currentColorBox">
-          <span class="cc-swatch" id="ccSwatch"></span>
-          <span class="cc-text"><b id="ccCode">—</b> <span id="ccName"></span></span>
-        </div>
-
-        <div class="editor-row">
-          <label class="chk"><input type="checkbox" id="highlightChk" /> 高亮同色</label>
-          <label class="chk"><input type="checkbox" id="viewOrigChk" /> 查看原始</label>
-        </div>
-
-        <div class="editor-row">
-          <button class="btn sm" id="batchBtn">批量替换色号</button>
-        </div>
-        <div class="batch-area hidden" id="batchArea">
-          <div class="field"><label>原色号</label><select id="batchFrom"></select></div>
-          <div class="field"><label>替换为</label><select id="batchTo"></select></div>
-          <div class="batch-actions">
-            <button class="btn sm primary" id="batchApply">替换</button>
-            <button class="btn sm" id="batchCancel">取消</button>
+        <div class="canvas-viewport" id="viewport">
+          <canvas id="board" width="600" height="600"></canvas>
+          <div id="emptyState" class="empty-state">
+            <div class="hero">
+              <div class="hero-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <h1>上传一张图片</h1>
+              <p>生成真正能照着摆的拼豆图纸</p>
+              <button class="btn primary" id="welcomeBtn">选择图片</button>
+              <div class="hero-note">照片 / 动漫 / 像素画 都能转 · 全程本地处理</div>
+            </div>
           </div>
-          <div class="hint" id="batchHint"></div>
         </div>
+      </div>
 
-        <div class="sel-info" id="selInfo">未选中格子（选择工具下点击画布）</div>
+      <div id="contentArea" class="hidden">
+        <div class="tab-pane" id="content-material">
+          <section class="content-card">
+            <h3>材料清单</h3>
+            <div class="hint" id="materialEmpty">先在「图纸」页上传并生成图纸，这里会列出每种颜色需要多少颗、缺多少。</div>
+            <div id="materialGroup" class="hidden">
+              <div class="material-list" id="materialList"></div>
+              <div class="material-totals" id="materialTotals"></div>
+              <div class="export-btns">
+                <button class="btn sm" id="shopCsvBtn">导出购物清单 CSV</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="tab-pane hidden" id="content-boards">
+          <section class="content-card">
+            <h3>分板总览</h3>
+            <div class="hint" id="boardsOverviewHint">在左侧选择板尺寸并「应用分板」，点击板块可直接进入制作。</div>
+            <div id="boardsOverview" class="boards-overview"></div>
+          </section>
+        </div>
+      </div>
+    </main>
 
-        <h3 class="palette-title">导出（Stage 8）</h3>
-        <div class="export-row">
-          <label>每格像素</label>
-          <select id="expRes">
-            <option value="8">8 px</option>
-            <option value="12">12 px</option>
-            <option value="16" selected>16 px</option>
-            <option value="20">20 px</option>
-            <option value="24">24 px</option>
-          </select>
-        </div>
-        <div class="export-row">
-          <label class="chk"><input type="checkbox" id="expGrid" checked /> 网格线</label>
-          <label class="chk"><input type="checkbox" id="expCodes" checked /> 色号</label>
-          <label class="chk"><input type="checkbox" id="expLegend" checked /> 图例</label>
-        </div>
-        <div class="export-btns">
-          <button class="btn sm" id="expPngBtn">PNG</button>
-          <button class="btn sm" id="expCsvBtn">CSV</button>
-          <button class="btn sm" id="expJsonBtn">JSON</button>
-          <button class="btn sm" id="expPdfBtn">PDF</button>
-          <button class="btn sm" id="expXlsxBtn">XLSX</button>
-        </div>
-
-        <h3 class="palette-title">工程（Stage 9）</h3>
-        <div class="export-btns">
-          <button class="btn sm" id="saveProjBtn">保存工程</button>
-          <button class="btn sm" id="openProjBtn">打开工程</button>
-          <input type="file" id="projectInput" accept=".json,application/json" hidden />
-        </div>
-
-        <h3 class="palette-title">拼豆色卡</h3>
+    <!-- 底部：统计 + 色卡面板 + 图例（仅「图纸」页签） -->
+    <footer class="panel bottom" id="statsBar">
+      <div class="stats" id="stats"></div>
+      <div class="palette-panel">
         <div class="palette-tools">
           <input type="text" id="paletteSearch" placeholder="搜索色号 / 名称…" />
           <select id="paletteSort">
@@ -177,47 +417,25 @@
           </select>
         </div>
         <div class="palette" id="palette"></div>
-      </section>
-    </aside>
-
-    <!-- 右侧主画布 -->
-    <main class="panel right">
-      <div class="canvas-toolbar">
-        <div class="seg">
-          <button class="seg-btn active" data-mode="color">纯彩图</button>
-          <button class="seg-btn" data-mode="code">颜色+色号</button>
-          <button class="seg-btn" data-mode="symbol">符号图</button>
-        </div>
-        <div class="view-tools">
-          <button class="vbtn" id="zoomOutBtn" title="缩小">−</button>
-          <span id="zoomLabel" class="zoom-label">100%</span>
-          <button class="vbtn" id="zoomInBtn" title="放大">＋</button>
-          <button class="vbtn wide" id="fitBtn" title="适应屏幕">适应</button>
-          <button class="vbtn wide" id="resetBtn" title="100% 视图">100%</button>
-        </div>
-        <div class="zoom">
-          <span id="gridInfo" class="grid-info"></span>
-        </div>
       </div>
-      <div class="canvas-viewport" id="viewport">
-        <canvas id="board" width="600" height="600"></canvas>
-        <div id="emptyState" class="empty-state">上传图片并点击「生成拼豆图纸」</div>
-      </div>
-    </main>
-
-    <!-- 底部统计 / 图例 -->
-    <footer class="panel bottom">
-      <div class="stats" id="stats"></div>
       <div class="legend-wrap">
-        <div class="legend-title">颜色图例（按数量降序 · 点击可选为画笔色）</div>
+        <div class="legend-title">颜色图例（点击可选为画笔色）</div>
         <div class="legend" id="legend"></div>
       </div>
     </footer>
   </div>
 
+  <div class="toasts" id="toasts"></div>
+
   <script src="/static/js/engine.js"></script>
   <script src="/static/js/view.js"></script>
   <script src="/static/js/export.js"></script>
+  <script src="/static/js/palette.js"></script>
+  <script src="/static/js/inventory.js"></script>
+  <script src="/static/js/optimize.js"></script>
+  <script src="/static/js/planner.js"></script>
+  <script src="/static/js/splitter.js"></script>
+  <script src="/static/js/build.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>
