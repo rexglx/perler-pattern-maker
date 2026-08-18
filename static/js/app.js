@@ -884,9 +884,21 @@ function exportFileName(ext) {
 function renderExportCanvas(cellPx, opts) {
   const W = editorState.width, H = editorState.height;
   const cells = editorState.cells;
-  const legendH = opts.legend ? Math.max(36, cellPx * 2) : 0;
+  const legend = editorState.legend || [];
+  const boardW = W * cellPx;
+
+  // ---- 图例布局（先测量确定行数，再设画布高度）----
+  let legendH = 0;
+  let legendItems = null;
+  if (opts.legend && legend.length > 0) {
+    legendItems = _layoutLegend(legend, boardW, cellPx);
+    const lineH = Math.max(18, cellPx * 1.1);
+    const rows = legendItems.length > 0 ? legendItems[legendItems.length - 1].row + 1 : 0;
+    legendH = Math.max(36, rows * lineH + 12);
+  }
+
   const canvas = document.createElement("canvas");
-  canvas.width = W * cellPx;
+  canvas.width = boardW;
   canvas.height = H * cellPx + legendH;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#ffffff";
@@ -917,28 +929,47 @@ function renderExportCanvas(cellPx, opts) {
     ctx.stroke();
   }
 
-  if (opts.legend) drawExportLegend(ctx, W * cellPx, H * cellPx, legendH);
+  if (opts.legend && legendItems) _drawLegend(ctx, boardW, H * cellPx, legendH, legendItems);
   return canvas;
 }
 
-function drawExportLegend(ctx, boardW, top, legendH) {
-  const legend = editorState.legend || [];
-  let x = 6;
-  const y = top + 6;
-  const sw = Math.min(20, legendH - 12);
-  ctx.textBaseline = "middle";
-  ctx.font = `${Math.max(10, Math.floor(legendH * 0.32))}px monospace`;
+// 测量图例布局（纯计算，不画），返回每项位置数组（支持自动换行，不截断）
+function _layoutLegend(legend, boardW, cellPx) {
+  const meas = document.createElement("canvas").getContext("2d");
+  const sw = Math.min(20, cellPx - 6);
+  const fontPx = Math.max(9, Math.floor(cellPx * 0.32));
+  meas.font = `${fontPx}px monospace`;
+  const gap = 16, pad = 6;
+  let x = pad, row = 0;
+  const items = [];
   for (const l of legend) {
-    const label = `${l.code} ${l.name} ×${l.count}`;
-    ctx.fillStyle = `rgb(${l.rgb[0]},${l.rgb[1]},${l.rgb[2]})`;
-    ctx.fillRect(x, y, sw, sw);
+    const label = `${l.code} ${l.name} \u00d7${l.count}`;
+    const tw = meas.measureText(label).width;
+    const itemW = sw + 6 + tw + gap;
+    if (x + itemW > boardW - pad && items.length > 0) { row++; x = pad; }
+    items.push({ x, row, l, label });
+    x += itemW;
+  }
+  return items;
+}
+
+// 绘制图例（使用预计算的布局位置，多行换行全部渲染）
+function _drawLegend(ctx, boardW, top, legendH, items) {
+  if (!items.length) return;
+  const lineH = Math.max(18, legendH / ((items[items.length - 1].row || 0) + 1));
+  const sw = Math.min(20, lineH - 6);
+  ctx.textBaseline = "middle";
+  ctx.font = `${Math.max(9, Math.floor(lineH * 0.55))}px monospace`;
+  for (const it of items) {
+    const px = it.x;
+    const py = top + 6 + it.row * lineH;
+    ctx.fillStyle = `rgb(${it.l.rgb[0]},${it.l.rgb[1]},${it.l.rgb[2]})`;
+    ctx.fillRect(px, py, sw, sw);
     ctx.strokeStyle = "rgba(0,0,0,0.4)";
     ctx.lineWidth = 1;
-    ctx.strokeRect(x + 0.5, y + 0.5, sw, sw);
+    ctx.strokeRect(px + 0.5, py + 0.5, sw, sw);
     ctx.fillStyle = "#222";
-    ctx.fillText(label, x + sw + 6, y + sw / 2);
-    x += sw + 6 + ctx.measureText(label).width + 16;
-    if (x > boardW - 120) break; // 超出宽度则截断，避免重叠
+    ctx.fillText(it.label, px + sw + 6, py + sw / 2);
   }
 }
 
