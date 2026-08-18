@@ -6,6 +6,9 @@ __pycache__/
 venv/
 .venv/
 
+# Node (if any)
+node_modules/
+
 # Runtime-generated content (do not ship)
 uploads/
 exports/
@@ -14,6 +17,8 @@ projects/
 
 # Local test artifacts
 _launch_test.log
+*.tmp
+*.bak
 
 # WorkBuddy project data (must never be committed)
 .workbuddy/
@@ -22,3 +27,5 @@ _launch_test.log
 .DS_Store
 Thumbs.db
 *.swp
+.vscode/
+.idea/
